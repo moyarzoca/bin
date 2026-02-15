@@ -1,0 +1,35 @@
+
+#!/bin/bash
+# Usage: ./make_grid.sh img1 img2 -- img3 img4 -- img5 output.png
+# '--' separates rows; the last argument is the output file.
+
+rows=()
+current_row=()
+
+# Loop over all arguments except the last one (output file)
+for arg in "${@:1:$#-1}"; do
+    if [ "$arg" == "--" ]; then
+        # Join current row horizontally
+        row_output=$(mktemp /tmp/rowXXXX.png)
+        convert +append "${current_row[@]}" "$row_output"
+        rows+=("$row_output")
+        current_row=()
+    else
+        current_row+=("$arg")
+    fi
+done
+
+# Add the last row
+if [ "${#current_row[@]}" -gt 0 ]; then
+    row_output=$(mktemp /tmp/rowXXXX.png)
+    convert +append "${current_row[@]}" "$row_output"
+    rows+=("$row_output")
+fi
+
+# Concatenate all rows vertically
+output_file="${!#}"
+convert -append "${rows[@]}" "$output_file"
+
+# Clean temporary row files
+rm "${rows[@]}"
+echo "Grid created: $output_file"

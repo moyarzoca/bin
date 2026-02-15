@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+REPO="$HOME/repos/difflearning"
+
+cmd="$1"
+shift
+
+case "$cmd" in
+    solve)
+        python "$REPO/solve.py" "$@"
+        ;;
+    mimic)
+        python "$REPO/mimic.py" "$@"
+        ;;
+    path_solve)
+        python "$REPO/path_solve.py" "$@"
+        ;;
+    build)
+        python "$REPO/build.py" "$@"
+        ;;
+    *)
+        echo "Usage: diffl {solve|mimic|path_solve|build} [args]"
+        exit 1
+        ;;
+esac

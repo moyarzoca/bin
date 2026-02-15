@@ -1,0 +1,15 @@
+#!/bin/bash
+
+IP="192.168.1.24"
+PORT="22"
+DEST="/mnt/onboard/marcelo"
+
+if [ "$1" = "send" ]; then
+    FILE="$2"
+    BASENAME=$(basename "$FILE")
+
+    cat "$FILE" | ssh -p "$PORT" root@"$IP" "cat > $DEST/$BASENAME"
+
+    echo "Sent $BASENAME to Kobo"
+fi
+
